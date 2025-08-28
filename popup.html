@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Auto-Reply Bot - Preview</title>
+    <!-- Tailwind CSS CDN -->
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link href="css/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Your existing CSS rules here */
+        body {
+            font-family: 'Inter', sans-serif;
+            width: 400px;
+            padding: 16px;
+            background-color: #202124;
+            color: rgba(255, 255, 255, 0.87);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        .header {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #8ab4f8;
+        }
+        .panel {
+            transition: all 0.3s ease-in-out;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.87);
+            font-size: 0.875rem;
+        }
+        input[type="number"], textarea, select {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #5f6368;
+            background-color: #3c4043;
+            color: rgba(255, 255, 255, 0.87);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            height: 32px;
+            box-sizing: border-box;
+            vertical-align: middle;
+            font-size: 0.875rem;
+        }
+        input[type="number"]:focus, textarea:focus, select:focus {
+            border-color: #8ab4f8;
+            box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.3);
+        }
+        textarea {
+            min-height: 70px;
+            resize: vertical;
+            height: auto;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #5f6368;
+            border-radius: 2px;
+            outline: none;
+            opacity: 0.9;
+            transition: opacity .2s;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #8ab4f8;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: none;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #8ab4f8;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: none;
+        }
+        .div-input {
+            max-width: 120px;
+        }
+        .input-container {
+            display: flex;
+            justify-content: space-between;
+
+        }
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .range-label {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 500;
+            color: #a8c7fa;
+            font-size: 0.85rem;
+        }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 16px;
+            padding: 10px;
+            border: 1px solid #3c4043;
+            border-radius: 6px;
+            background-color: #2c2c2c;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 6px;
+            width: 16px;
+            height: 16px;
+            accent-color: #8ab4f8;
+            border-radius: 3px;
+        }
+        .checkbox-item label {
+            font-weight: 400;
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, 0.87);
+            font-size: 0.85rem;
+        }
+        select[disabled],
+        textarea[disabled] {
+            color: rgba(255, 255, 255, 0.38);
+            background-color: #303030;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .btn {
+            flex-grow: 1;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background-color: #8ab4f8;
+            color: #202124;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #a8c7fa;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background-color: #3c4043;
+            color: rgba(255, 255, 255, 0.87);
+            border: 1px solid #5f6368;
+        }
+        .btn-secondary:hover {
+            background-color: #5f6368;
+            transform: translateY(-1px);
+        }
+        .message {
+            margin-top: 12px;
+            padding: 8px;
+            border-radius: 4px;
+            background-color: #3c4043;
+            color: rgba(255, 255, 255, 0.87);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .status-item span:first-child {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.87);
+        }
+        .status-item span:last-child {
+            color: #a8c7fa;
+        }
+        .tooltip {
+            position: absolute;
+            background-color: #3c4043;
+            color: rgba(255, 255, 255, 0.87);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-5px);
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #5f6368;
+        }
+        .tooltip.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#202124]">
+    <div class="header">🤖 Auto-Reply Bot</div>
+
+    <!-- Main Popup (Before Automation Starts) -->
+    <div id="settings-panel" class="panel">
+        <div class="form-group flex justify-between items-end gap-2 input-container">
+            <div class="flex-1 div-input">
+                <label for="numPosts" class="text-center">Posts:</label>
+                <input type="number" id="numPosts" value="1" min="1" class="text-center">
+            </div>
+            <div class="flex-1 relative div-input">
+                <label for="replyStyleSelect" class="text-center">Reply Style:</label>
+                <select id="replyStyleSelect">
+                    <option value="casual">Casual</option>
+                    <option value="funny">Funny</option>
+                    <option value="supportive">Supportive</option>
+                    <option value="informative">Informative</option>
+                    <option value="sarcastic">Sarcastic</option>
+                    <option value="banter">Banter</option>
+                    <option value="controversial">Controversial</option>
+                    <option value="fact-based">Fact-based</option>
+                    <option value="disagreement">Disagreement</option>
+                </select>
+                <div id="replyStyleTooltip" class="tooltip top-full left-0 mt-1">Clear custom prompt to choose a reply style.</div>
+            </div>
+            <div class="flex-1 div-input">
+                <label for="pageSkipInput" class="text-center">Page Skip:</label>
+                <input type="number" id="pageSkipInput" value="0" min="0" class="text-center">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="wordCountSlider">Word Count:</label>
+            <div class="range-container">
+                <span id="wordCountValue" class="range-label">10</span>
+                <input type="range" id="wordCountSlider" min="3" max="50" value="10">
+                <span class="range-label">∞</span>
+            </div>
+        </div>
+
+        <div class="form-group relative">
+            <label for="customPrompt">Custom Prompt:</label>
+            <textarea id="customPrompt" placeholder="E.g., Say something witty about current events..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="font-semibold text-[#a8c7fa] col-span-2">Engagement Actions:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item"><input type="checkbox" id="actionLike" checked><label for="actionLike">Like</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionRepost"><label for="actionRepost">Repost</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionQuote"><label for="actionQuote">Quote Post</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionReply"><label for="actionReply">Reply</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionBookmark"><label for="actionBookmark">Bookmark</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionShare"><label for="actionShare">Share</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionGrokAnalyze"><label for="actionGrokAnalyze">Grok Analyze (Media)</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="actionSummarize"><label for="actionSummarize">Summarize Post ✨</label></div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="startButton" class="btn btn-primary">▶ Start Automation</button>
+        </div>
+    </div>
+
+    <!-- Main Popup (After Automation Starts) -->
+    <div id="status-panel" class="panel hidden">
+        <div class="header">🤖 Auto-Reply Bot (Running)</div>
+        <div class="form-group">
+            <label class="font-semibold text-[#a8c7fa]">Variables Being Tracked (Live):</label>
+            <div class="mt-2">
+                <div class="status-item"><span>• Active Threads:</span> <span id="statusActiveThreads">N/A</span></div>
+                <div class="status-item"><span>• Engaged Posts:</span> <span id="statusEngagedPosts">0</span></div>
+                <div class="status-item"><span>• Replies Sent:</span> <span id="statusRepliesSent">0</span></div>
+                <div class="status-item"><span>• Avg Word Count:</span> <span id="statusAvgWordCount">N/A</span></div>
+                <div class="status-item"><span>• Current Style:</span> <span id="statusCurrentStyle">N/A</span></div>
+                <div class="status-item"><span>• Last Reply:</span> <span id="statusLastReply">N/A</span></div>
+            </div>
+        </div>
+
+        <!-- 📊 New: Rate Control Transparency -->
+        <div class="form-group mt-4">
+            <label class="font-semibold text-[#a8c7fa]">Rate Control (Live):</label>
+            <div class="mt-2">
+                <div class="status-item"><span>• Posts this window:</span> <span id="statusPostsWindow">0/0</span></div>
+                <div class="status-item"><span>• Time left in window:</span> <span id="statusWindowTime">N/A</span></div>
+                <div class="status-item"><span>• Next break in:</span> <span id="statusNextBreak">N/A</span></div>
+                <div class="status-item"><span>• Last action duration:</span> <span id="statusLastAction">N/A</span></div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="stopButton" class="btn btn-primary">⏹ Stop Automation</button>
+            <button id="closeButtonStatus" class="btn btn-secondary">✖ Close</button>
+        </div>
+    </div>
+
+
+    <div id="message" class="message hidden"></div>
+
+    <!-- IMPORTANT: Link to your external JavaScript file -->
+    <script src="popup.js"></script>
+</body>
+</html>

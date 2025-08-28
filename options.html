@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AI Summary Settings</title>
+    <link href="css/tailwind.min.css" rel="stylesheet"> <!-- Link to your local Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #202124; /* Google Dark Grey */
+        color: rgba(255, 255, 255, 0.87); /* Primary text color */
+      }
+      h1 {
+        color: #8ab4f8; /* Google Blue-ish accent */
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #a8c7fa;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+        border: 1px solid #5f6368;
+        border-radius: 6px;
+        background-color: #3c4043;
+        color: rgba(255, 255, 255, 0.87);
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      input[type="text"]:focus {
+        border-color: #8ab4f8;
+        box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.3);
+      }
+      p {
+        font-size: 0.9em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 8px;
+      }
+      a {
+        color: #8ab4f8;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button {
+        background-color: #8ab4f8;
+        color: #202124;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.2s, transform 0.1s;
+      }
+      button:hover {
+        background-color: #a8c7fa;
+        transform: translateY(-1px);
+      }
+      .success-message {
+        color: #34a853; /* Google Green */
+        margin-top: 15px;
+        font-weight: 600;
+        text-align: center;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>AI Automator Settings</h1>
+
+    <div class="form-group">
+      <label for="api-key">Gemini API Key:</label>
+      <input type="text" id="api-key" placeholder="Enter your Gemini API key" />
+      <p>
+        You can get an API key from
+        <a href="https://makersuite.google.com/app/apikey" target="_blank"
+          >Google AI Studio</a
+        >. This key will be stored securely by Chrome.
+      </p>
+    </div>
+
+    <button id="save-button">Save Settings</button>
+    <p id="success-message" class="success-message">
+      Settings saved successfully!
+    </p>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Social Media Automator",
+    "version": "1.0",
+    "description": "Automate interactions (like, repost, reply, etc.) on social media posts with AI.",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage" 
+    ],
+    "host_permissions": [
+        "*://*.twitter.com/*",
+        "*://*.x.com/*",
+        "https://generativelanguage.googleapis.com/"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+           
+        }
+    },
+    "options_page": "options.html",
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;"
+    }
+}
